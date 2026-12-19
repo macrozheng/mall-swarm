@@ -25,7 +25,7 @@ import org.springframework.util.StringUtils;
 
 import java.util.Date;
 import java.util.List;
-import java.util.Random;
+import java.security.SecureRandom;
 
 /**
  * 会员管理Service实现类
@@ -34,6 +34,7 @@ import java.util.Random;
 @Service
 public class UmsMemberServiceImpl implements UmsMemberService {
     private static final Logger LOGGER = LoggerFactory.getLogger(UmsMemberServiceImpl.class);
+    private static final SecureRandom SECURE_RANDOM = new SecureRandom();
     @Autowired
     private UmsMemberMapper memberMapper;
     @Autowired
@@ -96,9 +97,8 @@ public class UmsMemberServiceImpl implements UmsMemberService {
     @Override
     public String generateAuthCode(String telephone) {
         StringBuilder sb = new StringBuilder();
-        Random random = new Random();
         for(int i=0;i<6;i++){
-            sb.append(random.nextInt(10));
+            sb.append(SECURE_RANDOM.nextInt(10));
         }
         memberCacheService.setAuthCode(telephone,sb.toString());
         return sb.toString();
