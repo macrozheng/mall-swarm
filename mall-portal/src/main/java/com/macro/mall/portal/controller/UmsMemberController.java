@@ -77,8 +77,11 @@ public class UmsMemberController {
     @RequestMapping(value = "/getAuthCode", method = RequestMethod.GET)
     @ResponseBody
     public CommonResult getAuthCode(@RequestParam String telephone) {
-        String authCode = memberService.generateAuthCode(telephone);
-        return CommonResult.success(authCode,"获取验证码成功");
+        // The generated code must only be delivered to the phone owner (e.g. via
+        // SMS); returning it in the response would let anyone register or reset
+        // the password for a number they do not own.
+        memberService.generateAuthCode(telephone);
+        return CommonResult.success(null,"获取验证码成功");
     }
 
     @Operation(summary = "修改密码")
